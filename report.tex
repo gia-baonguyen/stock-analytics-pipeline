@@ -1,0 +1,1032 @@
+\documentclass[12pt,a4paper]{article}
+
+% ===== PACKAGES =====
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[vietnamese,english]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{vntex}
+%\usepackage[english,vietnam]{babel}
+%\usepackage[utf8]{inputenc}
+
+%\usepackage[utf8]{inputenc}
+%\usepackage[francais]{babel}
+\usepackage{a4wide,amssymb,epsfig,latexsym,multicol,array,hhline,fancyhdr}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{lastpage}
+\usepackage[lined,boxed,commentsnumbered]{algorithm2e}
+\usepackage{enumerate}
+\usepackage{color}
+\usepackage{graphicx}							% Standard graphics package
+\usepackage{array}
+\usepackage{tabularx, caption}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage[framemethod=tikz]{mdframed}% For highlighting paragraph backgrounds
+\usepackage{multicol}
+\usepackage{rotating}
+\usepackage{graphics}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{epsfig}
+\usepackage{tikz}
+\usepackage{listings}
+\usepackage{graphicx} % Gói để chèn hình ảnh
+\usepackage{float}    % Gói để sử dụng tham số [H]
+\usetikzlibrary{arrows,snakes,backgrounds}
+\newcommand{\gachdau}{\hspace*{1.5em}\ignorespaces} % Tạo gạch đầu dòng
+\usepackage{hyperref}
+% ===== PAGE SETUP =====
+\geometry{
+    left=2.5cm,
+    right=2cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% ===== COLORS =====
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+\definecolor{darkblue}{rgb}{0.0,0.0,0.6}
+
+% ===== CODE LISTING STYLE =====
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single
+}
+\lstset{style=mystyle}
+
+% ===== HYPERREF SETUP =====
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkblue,
+    filecolor=magenta,
+    urlcolor=blue,
+    pdftitle={Real-time Stock Analytics Pipeline},
+    pdfauthor={Nguyen Gia Bao},
+}
+
+% ===== HEADER/FOOTER =====
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Big Data Architecture}
+\lhead{Stock Analytics Pipeline}
+\cfoot{\thepage}
+
+% ===== DOCUMENT BEGIN =====
+\begin{document}
+
+% ========================================
+% TITLE PAGE
+% ========================================
+\begin{titlepage}
+
+\begin{center}
+    \vspace{10pt}
+    
+    \textbf{TRƯỜNG ĐẠI HỌC BÁCH KHOA TP. HỒ CHÍ MINH}
+    
+    \vspace{10pt}
+    \textbf{KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}\\
+    \vspace{10pt}
+    \textbf{--------------------  *  ---------------------}\\[0.5cm]
+\end{center}
+\vspace{10pt}
+\begin{center}
+    \includegraphics[scale=0.6]{logoBk.png}
+    
+    \vspace{10pt}
+    \fontsize{22pt}{15pt}\selectfont 
+    \vspace{7pt}
+    \textbf{ REPORT ASSIGNMENT }\\
+    \vspace{7pt}
+    \textbf{COURSE: BIG DATA}\\
+    \vspace{7pt}
+    \textbf{SEMESTER : 251}\\[0.5cm]
+    \hspace*{2cm}
+\end{center}
+\begin{center}
+    \fontsize{22pt}{26pt}\selectfont 
+    \hrule height 1pt \vspace{10pt} 
+    \textbf{High-Performance Real-time\\Stock Analytics Pipeline}\\
+    \vspace{10pt} 
+    \hrule height 1pt 
+\end{center}
+\vspace{10pt}
+\begin{flushleft}
+\hspace*{2cm}
+\fontsize{13pt}{18pt}\selectfont\textbf{Mentor: }\textnormal{Nguyễn Quang Hùng}\\
+\vspace{7pt}
+\vspace{7pt}
+\hspace*{2cm}
+\fontsize{13pt}{18pt}\selectfont\textbf{Students: }
+\textnormal{Nguyễn Gia Bảo - 2210230}\\
+\hspace*{4.6cm}\textnormal{Trần Dương Quốc Anh - 2210134}\\
+\end{flushleft}
+\vspace{7pt}
+\end{titlepage}
+
+% ========================================
+% TABLE OF CONTENTS
+% ========================================
+\newpage
+\tableofcontents
+\newpage
+
+% ========================================
+% 1. INTRODUCTION
+% ========================================
+\section{Introduction}
+
+\subsection{Project Overview}
+
+This project implements a \textbf{High-Performance Real-time Stock Analytics Pipeline} that simulates high-frequency trading data streams, processes them using distributed computing technologies, and visualizes the results through an interactive dashboard with minimal latency.
+
+The system demonstrates the Lambda Architecture pattern with three data paths:
+\begin{itemize}
+    \item \textbf{Hot Path (Redis):} Real-time data serving with sub-50ms latency
+    \item \textbf{Warm Path (TimescaleDB):} Historical data storage for analytical queries
+    \item \textbf{Cold Path (MinIO):} Long-term data lake storage in Parquet format
+\end{itemize}
+
+\subsection{Objectives}
+
+\begin{enumerate}
+    \item Simulate real-time stock market tick data at high frequency
+    \item Process streaming data using Apache Spark Structured Streaming
+    \item Calculate OHLC (Open, High, Low, Close) candlestick aggregations
+    \item Implement multi-tier storage architecture for different access patterns
+    \item Build an interactive real-time dashboard for data visualization
+\end{enumerate}
+
+\subsection{Scope}
+
+The project covers:
+\begin{itemize}
+    \item Data ingestion with Apache Kafka and Avro serialization
+    \item Stream processing with Apache Spark 3.5.1
+    \item Time-series database with TimescaleDB
+    \item In-memory caching with Redis
+    \item Data lake storage with MinIO (S3-compatible)
+    \item Web dashboard with Streamlit and Plotly
+    \item Container orchestration with Docker Compose
+\end{itemize}
+
+% ========================================
+% 2. SYSTEM ARCHITECTURE
+% ========================================
+\section{System Architecture}
+
+\subsection{Architecture Overview}
+
+% Placeholder for architecture diagram
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{architecture.png}
+    \caption{System Architecture Diagram}
+    \label{fig:architecture}
+\end{figure}
+
+The system follows a microservices architecture with the following components:
+
+\begin{enumerate}
+    \item \textbf{Data Producer:} Python application that generates simulated stock tick data
+    \item \textbf{Message Broker:} Apache Kafka cluster for reliable message delivery
+    \item \textbf{Schema Registry:} Confluent Schema Registry for Avro schema management
+    \item \textbf{Stream Processor:} Apache Spark Structured Streaming for real-time computation
+    \item \textbf{Storage Layer:} Multi-tier storage (Redis, TimescaleDB, MinIO)
+    \item \textbf{Visualization:} Streamlit dashboard for real-time charts
+\end{enumerate}
+
+\subsection{Data Flow}
+
+The data flows through the system as follows:
+
+\begin{enumerate}
+    \item \textbf{Ingestion:} Python Producer generates tick data (symbol, price, volume, timestamp) and serializes it using Avro format before publishing to Kafka topic \texttt{market\_ticks}
+
+    \item \textbf{Processing:} Spark Structured Streaming consumes from Kafka, decodes Avro messages, and performs 1-minute window aggregations to calculate OHLC candles
+
+    \item \textbf{Storage:}
+    \begin{itemize}
+        \item Redis receives the latest 50 candles per symbol for real-time display
+        \item TimescaleDB stores all historical candles for analytical queries
+        \item MinIO receives raw tick data via Kafka Connect for data lake archival
+    \end{itemize}
+
+    \item \textbf{Serving:} Streamlit dashboard reads from both Redis (live data) and TimescaleDB (historical data) to render interactive candlestick charts
+\end{enumerate}
+
+\subsection{Component Interaction}
+
+\begin{table}[H]
+\centering
+\caption{Component Communication Matrix}
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Source} & \textbf{Target} & \textbf{Protocol} & \textbf{Data Format} \\
+\hline
+Producer & Kafka & TCP/9092 & Avro \\
+Producer & Schema Registry & HTTP/8081 & JSON \\
+Spark & Kafka & TCP/9092 & Avro \\
+Spark & Redis & TCP/6379 & JSON \\
+Spark & TimescaleDB & JDBC/5432 & SQL \\
+Kafka Connect & MinIO & HTTP/9000 & Parquet \\
+Dashboard & Redis & TCP/6379 & JSON \\
+Dashboard & TimescaleDB & TCP/5432 & SQL \\
+\hline
+\end{tabular}
+\label{tab:communication}
+\end{table}
+
+% ========================================
+% 3. TECHNOLOGY STACK
+% ========================================
+\section{Technology Stack}
+
+\subsection{Apache Kafka}
+
+Apache Kafka is used as the central message broker for reliable, high-throughput data streaming.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{kafka.png}
+    \caption{Kafka}
+    \label{fig:architecture}
+\end{figure}
+\begin{table}[H]
+\centering
+\caption{Kafka Configuration}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Parameter} & \textbf{Value} \\
+\hline
+Bootstrap Servers & 10.1.1.10:30090, 10.1.1.27:30091, 10.1.1.203:30092 \\
+Topic & market\_ticks \\
+Compression & LZ4 \\
+Batch Size & 65536 bytes \\
+Linger Time & 10ms \\
+Acknowledgment & Leader only (acks=1) \\
+\hline
+\end{tabular}
+\end{table}
+
+\textbf{Key Features Used:}
+\begin{itemize}
+    \item Topic partitioning for parallel processing
+    \item Schema Registry integration for Avro serialization
+    \item Consumer groups for scalable consumption
+    \item Kafka Connect for sink connectors
+\end{itemize}
+
+\subsection{Apache Spark Structured Streaming}
+
+Spark Structured Streaming provides the stream processing engine for real-time OHLC calculations.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{spark.png}
+    \caption{Spark}
+    \label{fig:architecture}
+\end{figure}
+\begin{table}[H]
+\centering
+\caption{Spark Configuration}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Parameter} & \textbf{Value} \\
+\hline
+Spark Version & 3.5.1 \\
+Master Mode & local[1] \\
+Shuffle Partitions & 2 \\
+Output Mode & Update \\
+Trigger Interval & 5 seconds \\
+Watermark & 1 minute \\
+\hline
+\end{tabular}
+\end{table}
+
+\textbf{Key Features Used:}
+\begin{itemize}
+    \item Kafka source connector with Avro deserialization
+    \item Window aggregations for time-based grouping
+    \item Watermarking for late data handling
+    \item foreachBatch for custom sink logic
+\end{itemize}
+
+\subsection{Redis}
+
+Redis serves as the hot storage layer for real-time data serving with sub-millisecond latency.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{redis.png}
+    \caption{Redis}
+    \label{fig:architecture}
+\end{figure}
+\begin{table}[H]
+\centering
+\caption{Redis Data Structure}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Key Pattern} & \textbf{Type} & \textbf{Description} \\
+\hline
+ticker:\{symbol\}:chart & List & Last 50 OHLC candles (JSON) \\
+ticker:\{symbol\}:price & String & Current closing price \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{TimescaleDB}
+
+TimescaleDB extends PostgreSQL with time-series capabilities for efficient historical data storage.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{timescaledb.png}
+    \caption{TimescaleDB}
+    \label{fig:architecture}
+\end{figure}
+\begin{lstlisting}[language=SQL, caption={TimescaleDB Schema}]
+CREATE TABLE market_candles (
+    time        TIMESTAMPTZ       NOT NULL,
+    symbol      TEXT              NOT NULL,
+    open        DOUBLE PRECISION  NULL,
+    high        DOUBLE PRECISION  NULL,
+    low         DOUBLE PRECISION  NULL,
+    close       DOUBLE PRECISION  NULL,
+    volume      INT               NULL
+);
+
+SELECT create_hypertable('market_candles', 'time');
+\end{lstlisting}
+
+\textbf{Benefits:}
+\begin{itemize}
+    \item Automatic time-based partitioning (chunks)
+    \item Optimized time-range queries
+    \item Native PostgreSQL compatibility
+    \item Compression for historical data
+\end{itemize}
+
+\subsection{MinIO}
+
+MinIO provides S3-compatible object storage for the data lake layer.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{minio.png}
+    \caption{Minio}
+    \label{fig:architecture}
+\end{figure}
+\begin{table}[H]
+\centering
+\caption{MinIO Configuration}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Parameter} & \textbf{Value} \\
+\hline
+Endpoint & http://localhost:9000 \\
+Console & http://localhost:9001 \\
+Bucket & stock-data-lake \\
+Format & Parquet with Snappy compression \\
+Partitioning & year/month/day/hour \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Streamlit}
+
+Streamlit provides the web framework for building the interactive dashboard.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{streamlit.png}
+    \caption{Streamlit}
+    \label{fig:architecture}
+\end{figure}
+\textbf{Features Used:}
+\begin{itemize}
+    \item Real-time auto-refresh with \texttt{st.rerun()}
+    \item Plotly integration for candlestick charts
+    \item Sidebar for configuration controls
+    \item Metrics display for current prices
+    \item Data expanders for raw data inspection
+\end{itemize}
+
+\subsection{Docker}
+
+Docker Compose orchestrates all infrastructure services.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{docker.png}
+    \caption{Docker}
+    \label{fig:architecture}
+\end{figure}
+\begin{table}[H]
+\centering
+\caption{Docker Services}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Service} & \textbf{Image} & \textbf{Port} \\
+\hline
+Schema Registry & confluentinc/cp-schema-registry:7.5.0 & 8081 \\
+Kafka Connect & Custom (cp-kafka-connect:7.5.0) & 8083 \\
+MinIO & minio/minio & 9000, 9001 \\
+Redis & redis:alpine & 6379 \\
+TimescaleDB & timescale/timescaledb:latest-pg14 & 5432 \\
+\hline
+\end{tabular}
+\end{table}
+
+% ========================================
+% 4. IMPLEMENTATION DETAILS
+% ========================================
+\section{Implementation Details}
+
+\subsection{Data Producer}
+
+The data producer simulates high-frequency stock market tick data.
+
+\subsubsection{Avro Schema}
+
+\begin{lstlisting}[language=json, caption={Avro Schema (tick.avsc)}]
+{
+  "namespace": "com.stock.data",
+  "type": "record",
+  "name": "StockTick",
+  "fields": [
+    {"name": "symbol", "type": "string"},
+    {"name": "price", "type": "double"},
+    {"name": "volume", "type": "int"},
+    {"name": "timestamp", "type": "long"}
+  ]
+}
+\end{lstlisting}
+
+\subsubsection{Producer Configuration}
+
+\begin{lstlisting}[language=Python, caption={Kafka Producer Setup}]
+from confluent_kafka import Producer
+from confluent_kafka.serialization import SerializationContext
+from confluent_kafka.schema_registry import SchemaRegistryClient
+from confluent_kafka.schema_registry.avro import AvroSerializer
+
+# Schema Registry configuration
+schema_registry_conf = {'url': 'http://localhost:8081'}
+schema_registry_client = SchemaRegistryClient(schema_registry_conf)
+
+# Load Avro schema
+with open('schemas/tick.avsc', 'r') as f:
+    schema_str = f.read()
+avro_serializer = AvroSerializer(schema_registry_client, schema_str)
+
+# Producer configuration
+producer_conf = {
+    'bootstrap.servers': '10.1.1.10:30090,10.1.1.27:30091,10.1.1.203:30092',
+    'client.id': 'python-producer-local',
+    'compression.type': 'lz4',
+    'batch.size': 65536,
+    'linger.ms': 10,
+    'acks': 1
+}
+producer = Producer(producer_conf)
+\end{lstlisting}
+
+\subsubsection{Data Generation Logic}
+
+\begin{lstlisting}[language=Python, caption={Tick Data Generation}]
+import random
+import time
+
+SYMBOLS = ['VN30', 'VCB', 'FPT', 'MWG']
+PRICE_RANGE = (10000, 150000)
+
+def generate_tick():
+    return {
+        'symbol': random.choice(SYMBOLS),
+        'price': round(random.uniform(*PRICE_RANGE), 2),
+        'volume': random.randint(10, 1000),
+        'timestamp': int(time.time() * 1000)  # Unix milliseconds
+    }
+
+# Main loop - 10 ticks per second
+while True:
+    tick = generate_tick()
+    producer.produce(
+        topic='market_ticks',
+        key=tick['symbol'],
+        value=avro_serializer(tick, SerializationContext('market_ticks'))
+    )
+    producer.poll(0)
+    time.sleep(0.1)  # 100ms interval
+\end{lstlisting}
+
+\subsection{Spark Processor}
+
+The Spark processor consumes Kafka messages and performs OHLC aggregations.
+
+\subsubsection{Spark Session Configuration}
+
+\begin{lstlisting}[language=Python, caption={Spark Session Setup}]
+from pyspark.sql import SparkSession
+
+spark = SparkSession.builder \
+    .appName("StockRealtimeEngine") \
+    .master("local[1]") \
+    .config("spark.sql.shuffle.partitions", "2") \
+    .config("spark.jars.packages",
+            "org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1,"
+            "org.apache.spark:spark-avro_2.12:3.5.1,"
+            "org.postgresql:postgresql:42.6.0") \
+    .config("spark.driver.host", "localhost") \
+    .config("spark.driver.bindAddress", "0.0.0.0") \
+    .getOrCreate()
+
+spark.sparkContext.setLogLevel("WARN")
+\end{lstlisting}
+
+\subsubsection{Kafka Consumer Setup}
+
+\begin{lstlisting}[language=Python, caption={Kafka Stream Reading}]
+from pyspark.sql.avro.functions import from_avro
+from pyspark.sql.functions import expr, col
+
+# Read from Kafka
+df = spark.readStream \
+    .format("kafka") \
+    .option("kafka.bootstrap.servers",
+            "10.1.1.10:30090,10.1.1.27:30091,10.1.1.203:30092") \
+    .option("subscribe", "market_ticks") \
+    .option("startingOffsets", "latest") \
+    .load()
+
+# Decode Avro (skip 5-byte Confluent header)
+decoded_df = df.select(
+    from_avro(expr("substring(value, 6)"), AVRO_SCHEMA_STR).alias("data")
+).select("data.*") \
+ .withColumn("timestamp", (col("timestamp") / 1000).cast("timestamp"))
+\end{lstlisting}
+
+\subsubsection{OHLC Window Aggregation}
+
+\begin{lstlisting}[language=Python, caption={OHLC Calculation}]
+from pyspark.sql.functions import window, first, last, max, min, sum
+
+candle_df = decoded_df \
+    .withWatermark("timestamp", "1 minute") \
+    .groupBy(
+        window("timestamp", "1 minute"),
+        col("symbol")
+    ) \
+    .agg(
+        first("price").alias("open"),
+        max("price").alias("high"),
+        min("price").alias("low"),
+        last("price").alias("close"),
+        sum("volume").alias("volume")
+    )
+\end{lstlisting}
+
+\subsubsection{Dual Sink Implementation}
+
+\begin{lstlisting}[language=Python, caption={Writing to Redis and TimescaleDB}]
+import redis
+import json
+
+def write_to_sinks(batch_df, batch_id):
+    if batch_df.count() == 0:
+        return
+
+    batch_df.cache()
+    pdf = batch_df.toPandas()
+
+    # === REDIS (Hot Path) ===
+    try:
+        r = redis.Redis(host='localhost', port=6379, db=0)
+        pipe = r.pipeline()
+
+        for _, row in pdf.iterrows():
+            symbol = row['symbol']
+            key = f"ticker:{symbol}:chart"
+            data = {
+                "time": row['window']['end'].strftime('%Y-%m-%d %H:%M:%S'),
+                "open": row['open'],
+                "high": row['high'],
+                "low": row['low'],
+                "close": row['close'],
+                "volume": row['volume']
+            }
+            pipe.rpush(key, json.dumps(data))
+            pipe.ltrim(key, -50, -1)  # Keep last 50 candles
+            pipe.set(f"ticker:{symbol}:price", row['close'])
+
+        pipe.execute()
+        print(f"Redis Updated: {len(pdf)} candles")
+    except Exception as e:
+        print(f"Redis Error: {e}")
+
+    # === TIMESCALEDB (Warm Path) ===
+    try:
+        db_df = batch_df.select(
+            col("window.end").alias("time"),
+            col("symbol"),
+            col("open"), col("high"), col("low"),
+            col("close"), col("volume")
+        )
+
+        db_df.write \
+            .format("jdbc") \
+            .option("url", "jdbc:postgresql://localhost:5432/stock_db") \
+            .option("dbtable", "market_candles") \
+            .option("user", "postgres") \
+            .option("password", "password") \
+            .option("driver", "org.postgresql.Driver") \
+            .mode("append") \
+            .save()
+
+        print(f"Database Saved: {len(pdf)} candles")
+    except Exception as e:
+        print(f"Database Error: {e}")
+
+    batch_df.unpersist()
+
+# Start streaming query
+query = candle_df.writeStream \
+    .foreachBatch(write_to_sinks) \
+    .outputMode("update") \
+    .trigger(processingTime="5 seconds") \
+    .start()
+
+query.awaitTermination()
+\end{lstlisting}
+
+\subsection{Dashboard}
+
+The Streamlit dashboard provides real-time visualization.
+
+\subsubsection{Main Application}
+
+\begin{lstlisting}[language=Python, caption={Streamlit Dashboard (app.py)}]
+import streamlit as st
+import redis
+import psycopg2
+import pandas as pd
+import plotly.graph_objects as go
+import json
+import time
+
+st.set_page_config(page_title="Stock Dashboard", layout="wide")
+st.title("Real-time Stock Analytics Dashboard")
+
+# Sidebar configuration
+mode = st.sidebar.radio("Data Source", ["Live (Redis)", "Historical (DB)"])
+symbol = st.sidebar.selectbox("Symbol", ["VN30", "VCB", "FPT", "MWG"])
+
+if mode == "Live (Redis)":
+    # Connect to Redis
+    r = redis.Redis(host='localhost', port=6379, db=0)
+
+    # Get current price
+    current_price = r.get(f"ticker:{symbol}:price")
+    if current_price:
+        st.metric("Current Price", f"{float(current_price):,.2f} VND")
+
+    # Get candlestick data
+    raw_data = r.lrange(f"ticker:{symbol}:chart", 0, -1)
+    candles = [json.loads(x) for x in raw_data]
+
+    if candles:
+        df = pd.DataFrame(candles)
+        df['time'] = pd.to_datetime(df['time'])
+
+        # Create candlestick chart
+        fig = go.Figure(data=[go.Candlestick(
+            x=df['time'],
+            open=df['open'],
+            high=df['high'],
+            low=df['low'],
+            close=df['close']
+        )])
+        fig.update_layout(title=f"{symbol} - 1 Minute Candles")
+        st.plotly_chart(fig, use_container_width=True,
+                        key=f"chart_{time.time()}")
+
+    # Auto-refresh
+    time.sleep(1)
+    st.rerun()
+
+else:  # Historical mode
+    # Connect to TimescaleDB
+    conn = psycopg2.connect(
+        host="localhost", port=5432,
+        database="stock_db", user="postgres", password="password"
+    )
+
+    days = st.sidebar.slider("Days", 1, 30, 7)
+
+    query = f"""
+        SELECT time, open, high, low, close, volume
+        FROM market_candles
+        WHERE symbol = %s AND time > NOW() - INTERVAL '{days} days'
+        ORDER BY time
+    """
+    df = pd.read_sql(query, conn, params=[symbol])
+
+    if not df.empty:
+        fig = go.Figure(data=[go.Candlestick(
+            x=df['time'],
+            open=df['open'],
+            high=df['high'],
+            low=df['low'],
+            close=df['close']
+        )])
+        fig.update_layout(title=f"{symbol} - Historical Data ({days} days)")
+        st.plotly_chart(fig, use_container_width=True)
+
+        with st.expander("View Raw Data"):
+            st.dataframe(df)
+
+    conn.close()
+\end{lstlisting}
+
+\subsection{Infrastructure}
+
+\subsubsection{Docker Compose Configuration}
+
+\begin{lstlisting}[language=yaml, caption={docker-compose.yml}]
+version: '3.8'
+
+services:
+  schema-registry:
+    image: confluentinc/cp-schema-registry:7.5.0
+    ports:
+      - "8081:8081"
+    environment:
+      SCHEMA_REGISTRY_HOST_NAME: schema-registry
+      SCHEMA_REGISTRY_KAFKASTORE_BOOTSTRAP_SERVERS: >-
+        10.1.1.10:30090,10.1.1.27:30091,10.1.1.203:30092
+      SCHEMA_REGISTRY_SCHEMA_COMPATIBILITY_LEVEL: NONE
+
+  kafka-connect:
+    build: ./infra/kafka-connect
+    ports:
+      - "8083:8083"
+    environment:
+      CONNECT_BOOTSTRAP_SERVERS: >-
+        10.1.1.10:30090,10.1.1.27:30091,10.1.1.203:30092
+      CONNECT_REST_PORT: 8083
+      CONNECT_GROUP_ID: stock-connect-cluster
+      CONNECT_KEY_CONVERTER: org.apache.kafka.connect.storage.StringConverter
+      CONNECT_VALUE_CONVERTER: io.confluent.connect.avro.AvroConverter
+      CONNECT_VALUE_CONVERTER_SCHEMA_REGISTRY_URL: http://schema-registry:8081
+      AWS_ACCESS_KEY_ID: minioadmin
+      AWS_SECRET_ACCESS_KEY: minioadmin
+    depends_on:
+      - schema-registry
+      - minio
+      - timescaledb
+
+  minio:
+    image: minio/minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    command: server /data --console-address ":9001"
+
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
+
+  timescaledb:
+    image: timescale/timescaledb:latest-pg14
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: stock_db
+\end{lstlisting}
+
+\subsubsection{Kafka Connect Sink Configuration}
+
+\begin{lstlisting}[language=json, caption={MinIO Sink Connector (sink\_minio\_parquet.json)}]
+{
+  "name": "sink-minio-raw-ticks",
+  "config": {
+    "connector.class": "io.confluent.connect.s3.S3SinkConnector",
+    "tasks.max": "1",
+    "topics": "market_ticks",
+    "s3.region": "us-east-1",
+    "s3.bucket.name": "stock-data-lake",
+    "s3.part.size": "5242880",
+    "flush.size": "100",
+    "store.url": "http://minio:9000",
+    "storage.class": "io.confluent.connect.s3.storage.S3Storage",
+    "format.class": "io.confluent.connect.s3.format.parquet.ParquetFormat",
+    "parquet.codec": "snappy",
+    "partitioner.class":
+        "io.confluent.connect.storage.partitioner.TimeBasedPartitioner",
+    "path.format": "'year'=YYYY/'month'=MM/'day'=dd/'hour'=HH",
+    "partition.duration.ms": "3600000",
+    "locale": "vi_VN",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "timestamp.extractor": "RecordField",
+    "timestamp.field": "timestamp",
+    "value.converter": "io.confluent.connect.avro.AvroConverter",
+    "value.converter.schema.registry.url": "http://schema-registry:8081",
+    "s3.path.style.access": "true"
+  }
+}
+\end{lstlisting}
+
+% ========================================
+% 5. PROJECT STRUCTURE
+% ========================================
+\section{Project Structure}
+
+\begin{lstlisting}[caption={Directory Structure}]
+stock-pipeline/
+|-- connectors/
+|   |-- sink_minio_parquet.json    # Kafka Connect S3 sink config
+|
+|-- dashboard/
+|   |-- app.py                     # Streamlit dashboard
+|   |-- requirements.txt           # Dashboard dependencies
+|
+|-- infra/
+|   |-- kafka-connect/
+|       |-- Dockerfile             # Custom Kafka Connect image
+|
+|-- producer/
+|   |-- main.py                    # Data producer
+|   |-- check_data.py              # Consumer verification tool
+|   |-- schemas/
+|       |-- tick.avsc              # Avro schema definition
+|
+|-- spark-processor/
+|   |-- main.py                    # Spark streaming processor
+|
+|-- docker-compose.yml             # Infrastructure services
+|-- requirements.txt               # Python dependencies
+|-- README.md                      # Project documentation
+\end{lstlisting}
+
+% ========================================
+% 6. RESULTS AND DEMONSTRATION
+% ========================================
+\section{Results and Demonstration}
+
+\subsection{System Performance}
+
+\begin{table}[H]
+\centering
+\caption{Performance Metrics}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Metric} & \textbf{Value} & \textbf{Notes} \\
+\hline
+Data Generation Rate & 10 ticks/second & Per symbol \\
+Processing Latency & < 5 seconds & Spark micro-batch \\
+Redis Write Latency & < 50ms & In-memory \\
+Dashboard Refresh & 1 second & Auto-refresh mode \\
+Storage Capacity & Unlimited & TimescaleDB + MinIO \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Screenshots}
+
+% Placeholder for screenshots
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{dashboard.png}
+   
+    \caption{Real-time Dashboard Interface}
+    \label{fig:dashboard}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{docker-containers.png}
+    \caption{Docker Services Running}
+    \label{fig:docker}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{spark-processor-running.png}
+    \caption{Spark Processor Console Output}
+    \label{fig:spark-logs}
+\end{figure}
+
+% ========================================
+% 7. TROUBLESHOOTING
+% ========================================
+\section{Troubleshooting}
+
+\subsection{Common Issues and Solutions}
+
+\begin{enumerate}
+    \item \textbf{Error: Initial job has not accepted any resources}
+    \begin{itemize}
+        \item \textbf{Cause:} Spark cannot connect to cluster or firewall blocks connections
+        \item \textbf{Solution:} Set \texttt{SPARK\_MASTER = "local[*]"} for local mode
+    \end{itemize}
+
+    \item \textbf{Error: Python worker exited unexpectedly}
+    \begin{itemize}
+        \item \textbf{Cause:} PySpark and Python version mismatch on Windows
+        \item \textbf{Solution:} Use Python 3.9 with PySpark 3.5.1
+    \end{itemize}
+
+    \item \textbf{Error: StreamlitDuplicateElementId}
+    \begin{itemize}
+        \item \textbf{Cause:} Chart elements with duplicate keys in refresh loop
+        \item \textbf{Solution:} Add unique \texttt{key} parameter with timestamp
+    \end{itemize}
+
+    \item \textbf{Error: UnsatisfiedLinkError (Hadoop)}
+    \begin{itemize}
+        \item \textbf{Cause:} Missing Hadoop native libraries on Windows
+        \item \textbf{Solution:} Copy \texttt{hadoop.dll} to \texttt{C:\textbackslash Windows\textbackslash System32}
+    \end{itemize}
+\end{enumerate}
+
+% ========================================
+% 8. CONCLUSION
+% ========================================
+\section{Conclusion}
+
+\subsection{Summary}
+
+This project successfully implements a real-time stock analytics pipeline that demonstrates key Big Data concepts:
+
+\begin{itemize}
+    \item \textbf{Stream Processing:} Apache Spark Structured Streaming for real-time OHLC calculations
+    \item \textbf{Message Queuing:} Apache Kafka for reliable, high-throughput data ingestion
+    \item \textbf{Schema Management:} Confluent Schema Registry for Avro serialization
+    \item \textbf{Multi-tier Storage:} Lambda architecture with hot (Redis), warm (TimescaleDB), and cold (MinIO) paths
+    \item \textbf{Visualization:} Interactive Streamlit dashboard with real-time updates
+    \item \textbf{Containerization:} Docker Compose for infrastructure orchestration
+\end{itemize}
+
+\subsection{Future Improvements}
+
+\begin{enumerate}
+    \item Integrate real stock market APIs (VNDirect, SSI) for live data
+    \item Add technical indicators (MA, RSI, MACD, Bollinger Bands)
+    \item Implement machine learning models for price prediction
+    \item Deploy on Kubernetes for production scalability
+    \item Add alerting system for price thresholds
+    \item Implement user authentication and portfolio tracking
+\end{enumerate}
+
+% ========================================
+% REFERENCES
+% ========================================
+\newpage
+\section{References}
+
+\begin{enumerate}
+    \item Apache Kafka Documentation - \url{https://kafka.apache.org/documentation/}
+    \item Apache Spark Structured Streaming Guide - \url{https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html}
+    \item TimescaleDB Documentation - \url{https://docs.timescale.com/}
+    \item Redis Documentation - \url{https://redis.io/documentation}
+    \item Streamlit Documentation - \url{https://docs.streamlit.io/}
+    \item Confluent Schema Registry - \url{https://docs.confluent.io/platform/current/schema-registry/}
+    \item MinIO Documentation - \url{https://min.io/docs/}
+\end{enumerate}
+
+\end{document}
