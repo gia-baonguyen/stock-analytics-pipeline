@@ -1,0 +1,19 @@
+# --- Spark Core ---
+# Quan trọng: Phải giữ đúng version 4.0.1 để khớp với code chạy Local
+pyspark==4.0.1
+
+# --- Kafka & Producer ---
+# Cài bản full để có đủ authlib, httpx cho Schema Registry
+confluent-kafka[schema-registry]
+fastavro
+requests
+
+# --- Database Drivers ---
+# Để kết nối Redis
+redis
+# Để kết nối TimescaleDB (PostgreSQL)
+psycopg2-binary
+
+# --- Utilities ---
+pandas
+faker

@@ -1,0 +1,11 @@
+{
+  "namespace": "com.stock.data",
+  "type": "record",
+  "name": "StockTick",
+  "fields": [
+    {"name": "symbol", "type": "string"},
+    {"name": "price", "type": "double"},
+    {"name": "volume", "type": "int"},
+    {"name": "timestamp", "type": "long"}
+  ]
+}

@@ -1,0 +1,38 @@
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.claude/
+
+# --- Spark & Big Data ---
+metastore_db/
+derby.log
+spark-warehouse/
+checkpoint/
+
+# --- Project Specific Data (Quan trọng) ---
+# Không upload dữ liệu CSV/Parquet lên Git
+debug_output/
+data/
+logs/
+
+# --- IDE Settings ---
+.vscode/
+.idea/
+*.swp
+
+# --- OS Files ---
+.DS_Store
+Thumbs.db
+
+# --- Secrets (Bảo mật) ---
+.env
+secret.json
+credentials.json

@@ -1,0 +1,69 @@
+version: '3.8'
+
+services:
+  # --- 1. GOVERNANCE: Schema Registry ---
+  # Schema Registry chạy local nhưng lưu dữ liệu schema vào Kafka Cluster thật
+  schema-registry:
+    image: confluentinc/cp-schema-registry:7.5.0
+    ports:
+      - "8081:8081"
+    environment:
+      SCHEMA_REGISTRY_HOST_NAME: schema-registry
+      # Trỏ về Cluster Kafka thật của bạn
+      SCHEMA_REGISTRY_KAFKASTORE_BOOTSTRAP_SERVERS: 'PLAINTEXT://10.1.1.10:30090,PLAINTEXT://10.1.1.27:30091,PLAINTEXT://10.1.1.203:30092'
+      SCHEMA_REGISTRY_LISTENERS: "http://0.0.0.0:8081"
+
+  # --- 2. INTEGRATION: Kafka Connect (Custom Build) ---
+  kafka-connect:
+    build: ./infra/kafka-connect
+    depends_on: [schema-registry, minio, timescaledb]
+    ports:
+      - "8083:8083"
+    environment:
+      # Trỏ về Cluster Kafka thật
+      CONNECT_BOOTSTRAP_SERVERS: "10.1.1.10:30090,10.1.1.27:30091,10.1.1.203:30092"
+      
+      # Các topic nội bộ của Connect sẽ được tạo trên Kafka thật
+      CONNECT_GROUP_ID: "connect-cluster-local"
+      CONNECT_CONFIG_STORAGE_TOPIC: "connect-configs"
+      CONNECT_OFFSET_STORAGE_TOPIC: "connect-offsets"
+      CONNECT_STATUS_STORAGE_TOPIC: "connect-status"
+      
+      # Cấu hình Converter dùng Schema Registry local
+      CONNECT_KEY_CONVERTER: "org.apache.kafka.connect.storage.StringConverter"
+      CONNECT_VALUE_CONVERTER: "io.confluent.connect.avro.AvroConverter"
+      CONNECT_VALUE_CONVERTER_SCHEMA_REGISTRY_URL: "http://schema-registry:8081"
+      
+      CONNECT_REST_ADVERTISED_HOST_NAME: "kafka-connect"
+      CONNECT_PLUGIN_PATH: "/usr/share/java,/usr/share/confluent-hub-components"
+      
+      # Cấu hình MinIO Creds
+      AWS_ACCESS_KEY_ID: "minioadmin"
+      AWS_SECRET_ACCESS_KEY: "minioadmin"
+
+  # --- 3. STORAGE: MinIO (Data Lake) ---
+  minio:
+    image: minio/minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    command: server /data --console-address ":9001"
+
+  # --- 4. HOT STORAGE: Redis ---
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
+
+  # --- 5. SERVING DB: TimescaleDB ---
+  timescaledb:
+    image: timescale/timescaledb:latest-pg14
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: stock_db

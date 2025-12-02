@@ -1,0 +1,2 @@
+confluent-kafka[schema-registry]
+faker
